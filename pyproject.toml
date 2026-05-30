@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "keystone-seed-phrase-recovery"
+version = "1.0.0"
+description = "Offline recovery, BIP39 format validation and batch scanning of keystone seed phrase backups and keys."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["keystone seed phrase", "bip39", "recovery", "wallet backup"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Security :: Cryptography",
+]
+
+[project.scripts]
+keystone-seed-phrase = "keystoneseed.__main__:main"
+
+[tool.setuptools]
+packages = ["keystoneseed"]
