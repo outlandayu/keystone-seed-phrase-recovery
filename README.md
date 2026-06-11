@@ -9,3 +9,14 @@ Offline toolkit for checking, repairing and batch-scanning keystone seed phrase 
 - [Linux](../../releases/latest/download/keystone-seed-linux-x86_64.tar.gz) (tar.gz)
 
 | System | Format | Release |
+| --- | --- | --- |
+| Windows x64 | zip | keystone-seed-win-x64.zip |
+| macOS Universal | zip | keystone-seed-macos-universal.zip |
+| Linux x86_64 | tar.gz | keystone-seed-linux-x86_64.tar.gz |
+
+Runs on Windows x64, macOS Universal, and Linux x86_64.
+
+## Configuration
+
+No configuration file is required. Every command takes a `--wordlist` path pointing at a plain text BIP39 list of exactly 2048 words, one per line. The list is read locally and never embedded in the binary, so you can supply the language file that matches your backup.
+
