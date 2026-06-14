@@ -20,3 +20,15 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 No configuration file is required. Every command takes a `--wordlist` path pointing at a plain text BIP39 list of exactly 2048 words, one per line. The list is read locally and never embedded in the binary, so you can supply the language file that matches your backup.
 
+Optional flags:
+
+- `--json` prints the result as structured JSON instead of key/value lines.
+- `--missing 3,7` names the 1-based positions to repair when placeholders are not used.
+- `--limit 8` caps how many checksum-valid candidates are reported.
+
+## Usage
+
+| Windows | Linux | macOS |
+| --- | --- | --- |
+| <img src="docs/images/keystone-seed-windows-be1ac8.jpg" width="280" alt="Keystone Seed Phrase Recovery Windows"> | <img src="docs/images/keystone-seed-linux-37875d.png" width="240" alt="Keystone Seed Phrase Recovery Linux"> | <img src="docs/images/keystone-seed-macos-020fd4.webp" width="230" alt="Keystone Seed Phrase Recovery macOS"> |
+
