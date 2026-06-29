@@ -10,3 +10,15 @@ from __future__ import annotations
 import hashlib
 import unicodedata
 from dataclasses import dataclass, field
+from typing import Dict, Iterable, Iterator, List, Optional, Sequence, Tuple
+
+WORDLIST_SIZES = (12, 15, 18, 21, 24)
+
+
+def _strip_accents(text: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", text)
+    return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+
+
+def normalize_phrase(phrase: str) -> List[str]:
+    """Normalize a mnemonic into a list of lowercase NFKD words."""
