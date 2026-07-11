@@ -22,3 +22,14 @@ def _strip_accents(text: str) -> str:
 
 def normalize_phrase(phrase: str) -> List[str]:
     """Normalize a mnemonic into a list of lowercase NFKD words."""
+    cleaned = phrase.replace("\ufeff", " ").replace("\u00a0", " ")
+    parts = cleaned.strip().lower().split()
+    return [unicodedata.normalize("NFKD", part) for part in parts if part]
+
+
+def _word_index(wordlist: Sequence[str]) -> Dict[str, int]:
+    index: Dict[str, int] = {}
+    for position, raw in enumerate(wordlist):
+        key = unicodedata.normalize("NFKD", raw.strip().lower())
+        if key and key not in index:
+            index[key] = position
