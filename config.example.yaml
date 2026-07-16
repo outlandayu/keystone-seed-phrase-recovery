@@ -1,0 +1,7 @@
+# Example invocation settings for keystone-seed-phrase
+wordlist: words.txt
+input: backups.txt
+command: scan
+json: true
+limit: 8
+missing: []
