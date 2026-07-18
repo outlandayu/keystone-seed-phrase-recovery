@@ -32,3 +32,14 @@ Optional flags:
 | --- | --- | --- |
 | <img src="docs/images/keystone-seed-windows-be1ac8.jpg" width="280" alt="Keystone Seed Phrase Recovery Windows"> | <img src="docs/images/keystone-seed-linux-37875d.png" width="240" alt="Keystone Seed Phrase Recovery Linux"> | <img src="docs/images/keystone-seed-macos-020fd4.webp" width="230" alt="Keystone Seed Phrase Recovery macOS"> |
 
+Validate one phrase:
+
+```
+keystone-seed-phrase --wordlist words.txt check abandon ability able about above absent absorb abstract abandon ability able about
+```
+
+Repair a backup where one word was lost, using a `?` marker:
+
+```
+keystone-seed-phrase --wordlist words.txt recover abandon ability able ? above absent absorb abstract abandon ability able about
+```
