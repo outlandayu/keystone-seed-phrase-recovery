@@ -33,3 +33,15 @@ def _word_index(wordlist: Sequence[str]) -> Dict[str, int]:
         key = unicodedata.normalize("NFKD", raw.strip().lower())
         if key and key not in index:
             index[key] = position
+    return index
+
+
+def _checksum_bits(entropy: bytes) -> int:
+    digest = hashlib.sha256(entropy).digest()
+    return digest[0]
+
+
+def _bits_from_byte(value: int, width: int) -> List[int]:
+    return [(value >> shift) & 1 for shift in range(width - 1, -1, -1)]
+
+
