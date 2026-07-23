@@ -22,3 +22,15 @@ def build_sample_wordlist() -> list:
     words[5] = "absent"
     words[6] = "absorb"
     words[7] = "abstract"
+    return words
+
+
+class ValidationTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.wordlist = build_sample_wordlist()
+
+    def test_generated_phrase_round_trips(self) -> None:
+        entropy = bytes(range(16))
+        phrase = generate_phrase(entropy, self.wordlist)
+        result = validate_phrase(phrase, self.wordlist)
+        self.assertTrue(result.valid)
