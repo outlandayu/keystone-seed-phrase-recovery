@@ -34,3 +34,15 @@ class ValidationTests(unittest.TestCase):
         phrase = generate_phrase(entropy, self.wordlist)
         result = validate_phrase(phrase, self.wordlist)
         self.assertTrue(result.valid)
+        self.assertEqual(result.word_count, 12)
+        self.assertEqual(result.entropy_hex, entropy.hex())
+
+    def test_checksum_mismatch_is_reported(self) -> None:
+        phrase = generate_phrase(bytes(range(16)), self.wordlist)
+        words = phrase.split()
+        words[-1] = "ability" if words[-1] != "ability" else "abandon"
+        result = validate_phrase(" ".join(words), self.wordlist)
+        self.assertFalse(result.valid)
+        self.assertEqual(result.reason, "checksum mismatch")
+
+    def test_normalize_phrase_folds_case_and_spacing(self) -> None:
