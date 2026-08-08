@@ -45,3 +45,15 @@ def _bits_from_byte(value: int, width: int) -> List[int]:
     return [(value >> shift) & 1 for shift in range(width - 1, -1, -1)]
 
 
+def _bits_from_entropy(entropy: bytes) -> List[int]:
+    bits: List[int] = []
+    for byte in entropy:
+        bits.extend(_bits_from_byte(byte, 8))
+    return bits
+
+
+def _bits_to_int(bits: Sequence[int]) -> int:
+    value = 0
+    for bit in bits:
+        value = (value << 1) | (bit & 1)
+    return value
