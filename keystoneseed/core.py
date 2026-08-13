@@ -57,3 +57,15 @@ def _bits_to_int(bits: Sequence[int]) -> int:
     for bit in bits:
         value = (value << 1) | (bit & 1)
     return value
+
+
+def _indices_to_bits(indices: Sequence[int]) -> List[int]:
+    bits: List[int] = []
+    for index in indices:
+        bits.extend(_bits_from_byte(index, 11))
+    return bits
+
+
+def _entropy_from_bits(bits: Sequence[int]) -> bytes:
+    out = bytearray()
+    for start in range(0, len(bits), 8):
