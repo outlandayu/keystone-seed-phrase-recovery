@@ -43,3 +43,14 @@ Repair a backup where one word was lost, using a `?` marker:
 ```
 keystone-seed-phrase --wordlist words.txt recover abandon ability able ? above absent absorb abstract abandon ability able about
 ```
+
+Batch scan a text file of candidate lines, skipping blank lines and `#` comments:
+
+```
+keystone-seed-phrase --wordlist words.txt scan backups.txt --json
+```
+
+## Output
+
+![Keystone Seed Phrase Recovery output summary](docs/images/keystone-seed-view1-8b5643.webp)
+
