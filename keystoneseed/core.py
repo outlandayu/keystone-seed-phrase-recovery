@@ -69,3 +69,15 @@ def _indices_to_bits(indices: Sequence[int]) -> List[int]:
 def _entropy_from_bits(bits: Sequence[int]) -> bytes:
     out = bytearray()
     for start in range(0, len(bits), 8):
+        chunk = bits[start:start + 8]
+        if len(chunk) < 8:
+            break
+        out.append(_bits_to_int(chunk))
+    return bytes(out)
+
+
+def _lookup(wordlist: Sequence[str], index: int) -> str:
+    if index < 0 or index >= len(wordlist):
+        raise ValueError("word index outside of supplied wordlist")
+    return wordlist[index]
+
