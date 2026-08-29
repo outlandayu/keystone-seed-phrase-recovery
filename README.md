@@ -66,3 +66,14 @@ $ keystone-seed-phrase --wordlist words.txt scan backups.txt --json
 
 </details>
 
+## Development
+
+Source layout:
+
+```
+pyproject.toml
+keystoneseed/__init__.py
+keystoneseed/__main__.py
+keystoneseed/core.py
+tests/test_recovery.py
+```
