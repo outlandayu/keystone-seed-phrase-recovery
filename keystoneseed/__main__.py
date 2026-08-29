@@ -33,3 +33,15 @@ def _emit(payload: object, as_json: bool) -> None:
         print(payload)
 
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="keystone-seed-phrase",
+        description="Offline keystone seed phrase validation, recovery and batch scanning.",
+    )
+    parser.add_argument("--wordlist", required=True, help="path to a 2048-word BIP39 wordlist")
+    parser.add_argument("--json", action="store_true", help="emit machine readable JSON")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    check = sub.add_parser("check", help="validate a single mnemonic")
+    check.add_argument("phrase", nargs="+", help="mnemonic words")
+
