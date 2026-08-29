@@ -54,3 +54,15 @@ keystone-seed-phrase --wordlist words.txt scan backups.txt --json
 
 ![Keystone Seed Phrase Recovery output summary](docs/images/keystone-seed-view1-8b5643.webp)
 
+Each result reports the normalized phrase, the word count, a validity flag, a short reason such as `ok`, `checksum mismatch` or `unknown words`, and the derived entropy as hex when the phrase passes. Recovery results add the repaired positions and the ordered candidate list. Batch scans return totals for `total`, `valid`, `invalid` and `recovered` alongside the per-line results.
+
+<details>
+<summary>Secondary capture</summary>
+
+```
+$ keystone-seed-phrase --wordlist words.txt scan backups.txt --json
+{"total": 3, "valid": 2, "invalid": 1, "recovered": 1}
+```
+
+</details>
+
