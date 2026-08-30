@@ -46,3 +46,15 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(result.reason, "checksum mismatch")
 
     def test_normalize_phrase_folds_case_and_spacing(self) -> None:
+        self.assertEqual(normalize_phrase("  Abandon\tABILITY  "), ["abandon", "ability"])
+
+    def test_wordlist_parser_requires_2048_words(self) -> None:
+        with self.assertRaises(ValueError):
+            wordlist_from_text("abandon\nability\n")
+
+
+class RecoveryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.wordlist = build_sample_wordlist()
+
+    def test_recovers_single_missing_word(self) -> None:
