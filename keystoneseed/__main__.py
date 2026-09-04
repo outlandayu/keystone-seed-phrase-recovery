@@ -45,3 +45,14 @@ def build_parser() -> argparse.ArgumentParser:
     check = sub.add_parser("check", help="validate a single mnemonic")
     check.add_argument("phrase", nargs="+", help="mnemonic words")
 
+    recover = sub.add_parser("recover", help="recover missing words in a mnemonic")
+    recover.add_argument("phrase", nargs="+", help="mnemonic words with ? markers")
+    recover.add_argument("--missing", help="comma separated 1-based positions")
+    recover.add_argument("--limit", type=int, default=8, help="maximum candidates to report")
+
+    scan = sub.add_parser("scan", help="batch validate a file of candidate lines")
+    scan.add_argument("file", nargs="?", default="-", help="input file, or - for stdin")
+    return parser
+
+
+def _parse_positions(raw: Optional[str]) -> Optional[List[int]]:
