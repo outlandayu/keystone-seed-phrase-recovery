@@ -77,3 +77,14 @@ keystoneseed/__main__.py
 keystoneseed/core.py
 tests/test_recovery.py
 ```
+
+The package is standard library only. Run the suite and the syntax check locally:
+
+```
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q .
+```
+
+## Limitations
+
+Recovery only fills positions that are unknown; it cannot confirm which candidate is the original backup without an independent check such as a known address or balance. Two missing words are searched exhaustively, three or more are rejected. Validation proves format correctness only, not ownership, and the tool never contacts a node or exchange.
