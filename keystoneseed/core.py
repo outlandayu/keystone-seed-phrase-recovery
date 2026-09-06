@@ -81,3 +81,14 @@ def _lookup(wordlist: Sequence[str], index: int) -> str:
         raise ValueError("word index outside of supplied wordlist")
     return wordlist[index]
 
+
+def _phrase_indices(words: Sequence[str], index: Dict[str, int]) -> Tuple[List[int], List[str]]:
+    indices: List[int] = []
+    unknown: List[str] = []
+    for word in words:
+        key = unicodedata.normalize("NFKD", word)
+        if key in index:
+            indices.append(index[key])
+        else:
+            unknown.append(word)
+    return indices, unknown
