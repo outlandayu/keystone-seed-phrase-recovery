@@ -58,3 +58,15 @@ class RecoveryTests(unittest.TestCase):
         self.wordlist = build_sample_wordlist()
 
     def test_recovers_single_missing_word(self) -> None:
+        entropy = bytes(range(16))
+        phrase = generate_phrase(entropy, self.wordlist)
+        words = phrase.split()
+        expected = words[3]
+        words[3] = "?"
+        result = recover_phrase(" ".join(words), self.wordlist, limit=4)
+        self.assertTrue(result.valid)
+        self.assertEqual(result.reason, "recovered")
+        self.assertIn(expected, result.candidates[0].split())
+
+    def test_scan_lines_aggregates_valid_and_invalid(self) -> None:
+        entropy = bytes(range(16))
