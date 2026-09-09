@@ -92,3 +92,15 @@ def _phrase_indices(words: Sequence[str], index: Dict[str, int]) -> Tuple[List[i
         else:
             unknown.append(word)
     return indices, unknown
+
+
+def _checksum_valid(indices: Sequence[int], wordlist_size: int) -> bool:
+    total_bits = len(indices) * 11
+    entropy_bits = total_bits * 32 // 33
+    checksum_len = total_bits - entropy_bits
+    bits = _indices_to_bits(indices)
+    entropy = _entropy_from_bits(bits[:entropy_bits])
+    expected = _checksum_bits(entropy)
+    expected_bits = _bits_from_byte(expected, 8)[:checksum_len]
+    return list(bits[entropy_bits:]) == expected_bits
+
