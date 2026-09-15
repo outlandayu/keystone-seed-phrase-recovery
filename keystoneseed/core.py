@@ -104,3 +104,15 @@ def _checksum_valid(indices: Sequence[int], wordlist_size: int) -> bool:
     expected_bits = _bits_from_byte(expected, 8)[:checksum_len]
     return list(bits[entropy_bits:]) == expected_bits
 
+
+@dataclass(frozen=True)
+class RecoveryResult:
+    """Outcome of validating or recovering a single mnemonic."""
+
+    phrase: str
+    valid: bool
+    word_count: int
+    reason: str = ""
+    entropy_hex: str = ""
+    missing_words: Tuple[int, ...] = ()
+    candidates: Tuple[str, ...] = ()
