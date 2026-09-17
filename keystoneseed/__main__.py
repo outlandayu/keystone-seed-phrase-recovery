@@ -56,3 +56,15 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _parse_positions(raw: Optional[str]) -> Optional[List[int]]:
+    if not raw:
+        return None
+    positions: List[int] = []
+    for chunk in raw.split(","):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        positions.append(int(chunk))
+    return positions
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
