@@ -68,3 +68,15 @@ def _parse_positions(raw: Optional[str]) -> Optional[List[int]]:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+    try:
+        wordlist = _load_wordlist(args.wordlist)
+    except (OSError, ValueError) as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return 2
+
+    if args.command == "check":
+        result = validate_phrase(" ".join(args.phrase), wordlist)
+        _emit(result.as_dict(), args.json)
+        return 0 if result.valid else 1
