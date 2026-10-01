@@ -70,3 +70,15 @@ class RecoveryTests(unittest.TestCase):
 
     def test_scan_lines_aggregates_valid_and_invalid(self) -> None:
         entropy = bytes(range(16))
+        good = generate_phrase(entropy, self.wordlist)
+        bad_words = good.split()
+        bad_words[-1] = "ability" if bad_words[-1] != "ability" else "abandon"
+        lines = ["# comment", "", good, " ".join(bad_words)]
+        summary = scan_lines(lines, self.wordlist)
+        self.assertEqual(summary.total, 2)
+        self.assertEqual(summary.valid, 1)
+        self.assertEqual(summary.invalid, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
