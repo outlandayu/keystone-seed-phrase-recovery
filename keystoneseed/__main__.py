@@ -80,3 +80,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         result = validate_phrase(" ".join(args.phrase), wordlist)
         _emit(result.as_dict(), args.json)
         return 0 if result.valid else 1
+
+    if args.command == "recover":
+        positions = _parse_positions(args.missing)
+        result = recover_phrase(" ".join(args.phrase), wordlist, missing=positions, limit=args.limit)
+        _emit(result.as_dict(), args.json)
+        return 0 if result.valid else 1
+
+    if args.command == "scan":
+        try:
+            lines = _read_lines(args.file)
+        except OSError as exc:
