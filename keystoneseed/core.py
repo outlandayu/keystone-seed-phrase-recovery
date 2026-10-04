@@ -116,3 +116,15 @@ class RecoveryResult:
     entropy_hex: str = ""
     missing_words: Tuple[int, ...] = ()
     candidates: Tuple[str, ...] = ()
+
+    def as_dict(self) -> Dict[str, object]:
+        return {
+            "phrase": self.phrase,
+            "valid": self.valid,
+            "word_count": self.word_count,
+            "reason": self.reason,
+            "entropy_hex": self.entropy_hex,
+            "missing_words": list(self.missing_words),
+            "candidates": list(self.candidates),
+        }
+
