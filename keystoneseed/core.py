@@ -128,3 +128,15 @@ class RecoveryResult:
             "candidates": list(self.candidates),
         }
 
+
+@dataclass
+class ScanSummary:
+    """Aggregated result of scanning a batch of candidate lines."""
+
+    total: int = 0
+    valid: int = 0
+    invalid: int = 0
+    recovered: int = 0
+    results: List[RecoveryResult] = field(default_factory=list)
+
+    def as_dict(self) -> Dict[str, object]:
