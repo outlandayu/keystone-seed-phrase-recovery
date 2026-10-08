@@ -140,3 +140,14 @@ class ScanSummary:
     results: List[RecoveryResult] = field(default_factory=list)
 
     def as_dict(self) -> Dict[str, object]:
+        return {
+            "total": self.total,
+            "valid": self.valid,
+            "invalid": self.invalid,
+            "recovered": self.recovered,
+            "results": [item.as_dict() for item in self.results],
+        }
+
+
+def validate_phrase(phrase: str, wordlist: Sequence[str]) -> RecoveryResult:
+    """Validate a mnemonic against a BIP39 wordlist and checksum rules."""
