@@ -151,3 +151,15 @@ class ScanSummary:
 
 def validate_phrase(phrase: str, wordlist: Sequence[str]) -> RecoveryResult:
     """Validate a mnemonic against a BIP39 wordlist and checksum rules."""
+    words = normalize_phrase(phrase)
+    index = _word_index(wordlist)
+    text = " ".join(words)
+    if len(words) not in WORDLIST_SIZES:
+        return RecoveryResult(
+            phrase=text,
+            valid=False,
+            word_count=len(words),
+            reason="unsupported word count",
+        )
+    indices, unknown = _phrase_indices(words, index)
+    if unknown:
