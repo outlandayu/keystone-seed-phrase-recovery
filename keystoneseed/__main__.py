@@ -91,3 +91,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         try:
             lines = _read_lines(args.file)
         except OSError as exc:
+            print("error: %s" % exc, file=sys.stderr)
+            return 2
+        summary = scan_lines(lines, wordlist)
+        _emit(summary.as_dict(), args.json)
+        return 0
+
+    parser.error("unknown command")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
