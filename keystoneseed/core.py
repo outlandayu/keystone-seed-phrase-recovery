@@ -163,3 +163,15 @@ def validate_phrase(phrase: str, wordlist: Sequence[str]) -> RecoveryResult:
         )
     indices, unknown = _phrase_indices(words, index)
     if unknown:
+        return RecoveryResult(
+            phrase=text,
+            valid=False,
+            word_count=len(words),
+            reason="unknown words: " + ", ".join(unknown[:4]),
+        )
+    if not _checksum_valid(indices, len(wordlist)):
+        return RecoveryResult(
+            phrase=text,
+            valid=False,
+            word_count=len(words),
+            reason="checksum mismatch",
