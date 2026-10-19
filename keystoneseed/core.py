@@ -175,3 +175,15 @@ def validate_phrase(phrase: str, wordlist: Sequence[str]) -> RecoveryResult:
             valid=False,
             word_count=len(words),
             reason="checksum mismatch",
+        )
+    bits = _indices_to_bits(indices)
+    entropy_bits = len(bits) * 32 // 33
+    entropy = _entropy_from_bits(bits[:entropy_bits])
+    return RecoveryResult(
+        phrase=text,
+        valid=True,
+        word_count=len(words),
+        reason="ok",
+        entropy_hex=entropy.hex(),
+    )
+
