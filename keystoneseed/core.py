@@ -187,3 +187,14 @@ def validate_phrase(phrase: str, wordlist: Sequence[str]) -> RecoveryResult:
         entropy_hex=entropy.hex(),
     )
 
+
+def _candidate_from_indices(indices: Sequence[int], wordlist: Sequence[str]) -> str:
+    return " ".join(_lookup(wordlist, value) for value in indices)
+
+
+def recover_phrase(
+    phrase: str,
+    wordlist: Sequence[str],
+    missing: Optional[Sequence[int]] = None,
+    limit: int = 8,
+) -> RecoveryResult:
