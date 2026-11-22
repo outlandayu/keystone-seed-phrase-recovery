@@ -198,3 +198,15 @@ def recover_phrase(
     missing: Optional[Sequence[int]] = None,
     limit: int = 8,
 ) -> RecoveryResult:
+    """Recover a mnemonic with one or more unknown positions.
+
+    Positions may be given explicitly (1-based) or inferred from placeholder
+    markers such as ``?``, ``*`` or ``_``. Candidates are produced by trying
+    every wordlist entry at the missing positions and keeping those that pass
+    the BIP39 checksum.
+    """
+    raw_words = phrase.replace("\ufeff", " ").replace("\u00a0", " ").strip().lower().split()
+    markers = {"?", "*", "_", "-", "x"}
+    inferred = [pos for pos, word in enumerate(raw_words, start=1) if word in markers]
+    positions = sorted(set(missing or inferred))
+    if not positions:
