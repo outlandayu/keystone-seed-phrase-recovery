@@ -210,3 +210,15 @@ def recover_phrase(
     inferred = [pos for pos, word in enumerate(raw_words, start=1) if word in markers]
     positions = sorted(set(missing or inferred))
     if not positions:
+        return validate_phrase(phrase, wordlist)
+    if len(raw_words) not in WORDLIST_SIZES:
+        return RecoveryResult(
+            phrase=" ".join(raw_words),
+            valid=False,
+            word_count=len(raw_words),
+            reason="unsupported word count",
+            missing_words=tuple(positions),
+        )
+    index = _word_index(wordlist)
+    base: List[int] = []
+    for pos, word in enumerate(raw_words, start=1):
