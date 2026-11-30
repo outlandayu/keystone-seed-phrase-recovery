@@ -222,3 +222,15 @@ def recover_phrase(
     index = _word_index(wordlist)
     base: List[int] = []
     for pos, word in enumerate(raw_words, start=1):
+        if pos in positions:
+            base.append(0)
+            continue
+        key = unicodedata.normalize("NFKD", word)
+        if key not in index:
+            return RecoveryResult(
+                phrase=" ".join(raw_words),
+                valid=False,
+                word_count=len(raw_words),
+                reason="unknown word at position %d" % pos,
+                missing_words=tuple(positions),
+            )
