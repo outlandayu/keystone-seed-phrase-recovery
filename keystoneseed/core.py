@@ -234,3 +234,15 @@ def recover_phrase(
                 reason="unknown word at position %d" % pos,
                 missing_words=tuple(positions),
             )
+        base.append(index[key])
+    candidates: List[str] = []
+    total = len(wordlist)
+    if len(positions) == 1:
+        slot = positions[0] - 1
+        for value in range(total):
+            trial = list(base)
+            trial[slot] = value
+            if _checksum_valid(trial, total):
+                candidates.append(_candidate_from_indices(trial, wordlist))
+                if len(candidates) >= limit:
+                    break
