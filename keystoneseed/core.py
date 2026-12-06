@@ -246,3 +246,14 @@ def recover_phrase(
                 candidates.append(_candidate_from_indices(trial, wordlist))
                 if len(candidates) >= limit:
                     break
+    elif len(positions) == 2:
+        first, second = positions[0] - 1, positions[1] - 1
+        for a in range(total):
+            for b in range(total):
+                trial = list(base)
+                trial[first] = a
+                trial[second] = b
+                if _checksum_valid(trial, total):
+                    candidates.append(_candidate_from_indices(trial, wordlist))
+                    if len(candidates) >= limit:
+                        return _recovery_result(raw_words, positions, candidates)
