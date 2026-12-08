@@ -257,3 +257,15 @@ def recover_phrase(
                     candidates.append(_candidate_from_indices(trial, wordlist))
                     if len(candidates) >= limit:
                         return _recovery_result(raw_words, positions, candidates)
+    else:
+        return RecoveryResult(
+            phrase=" ".join(raw_words),
+            valid=False,
+            word_count=len(raw_words),
+            reason="too many missing positions",
+            missing_words=tuple(positions),
+        )
+    return _recovery_result(raw_words, positions, candidates)
+
+
+def _recovery_result(
