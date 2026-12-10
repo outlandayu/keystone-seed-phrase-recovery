@@ -269,3 +269,15 @@ def recover_phrase(
 
 
 def _recovery_result(
+    raw_words: Sequence[str],
+    positions: Sequence[int],
+    candidates: Sequence[str],
+) -> RecoveryResult:
+    if not candidates:
+        return RecoveryResult(
+            phrase=" ".join(raw_words),
+            valid=False,
+            word_count=len(raw_words),
+            reason="no checksum-valid candidate",
+            missing_words=tuple(positions),
+        )
