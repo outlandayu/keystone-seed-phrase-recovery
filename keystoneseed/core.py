@@ -281,3 +281,15 @@ def _recovery_result(
             reason="no checksum-valid candidate",
             missing_words=tuple(positions),
         )
+    return RecoveryResult(
+        phrase=candidates[0],
+        valid=True,
+        word_count=len(raw_words),
+        reason="recovered",
+        missing_words=tuple(positions),
+        candidates=tuple(candidates),
+    )
+
+
+def _iter_entries(lines: Iterable[str]) -> Iterator[str]:
+    for line in lines:
