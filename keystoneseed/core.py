@@ -293,3 +293,15 @@ def _recovery_result(
 
 def _iter_entries(lines: Iterable[str]) -> Iterator[str]:
     for line in lines:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        yield stripped
+
+
+def scan_lines(lines: Iterable[str], wordlist: Sequence[str]) -> ScanSummary:
+    """Validate or recover every candidate line in a batch."""
+    summary = ScanSummary()
+    for entry in _iter_entries(lines):
+        summary.total += 1
+        has_marker = any(word in {"?", "*", "_", "-"} for word in entry.lower().split())
