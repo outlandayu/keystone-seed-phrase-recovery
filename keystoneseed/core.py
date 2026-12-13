@@ -305,3 +305,14 @@ def scan_lines(lines: Iterable[str], wordlist: Sequence[str]) -> ScanSummary:
     for entry in _iter_entries(lines):
         summary.total += 1
         has_marker = any(word in {"?", "*", "_", "-"} for word in entry.lower().split())
+        result = recover_phrase(entry, wordlist) if has_marker else validate_phrase(entry, wordlist)
+        if result.valid:
+            summary.valid += 1
+            if result.reason == "recovered":
+                summary.recovered += 1
+        else:
+            summary.invalid += 1
+        summary.results.append(result)
+    return summary
+
+
