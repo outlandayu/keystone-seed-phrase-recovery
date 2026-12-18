@@ -316,3 +316,15 @@ def scan_lines(lines: Iterable[str], wordlist: Sequence[str]) -> ScanSummary:
     return summary
 
 
+def generate_phrase(entropy: bytes, wordlist: Sequence[str]) -> str:
+    """Build a mnemonic from caller-supplied entropy bytes (16..32 bytes)."""
+    if len(entropy) not in (16, 20, 24, 28, 32):
+        raise ValueError("entropy must be 16, 20, 24, 28 or 32 bytes")
+    bits = _bits_from_entropy(entropy)
+    checksum_len = len(entropy) * 8 // 32
+    bits.extend(_bits_from_byte(_checksum_bits(entropy), 8)[:checksum_len])
+    words: List[str] = []
+    for start in range(0, len(bits), 11):
+        words.append(_lookup(wordlist, _bits_to_int(bits[start:start + 11])))
+    return " ".join(words)
+
