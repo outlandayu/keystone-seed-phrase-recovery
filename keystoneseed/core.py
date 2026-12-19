@@ -328,3 +328,15 @@ def generate_phrase(entropy: bytes, wordlist: Sequence[str]) -> str:
         words.append(_lookup(wordlist, _bits_to_int(bits[start:start + 11])))
     return " ".join(words)
 
+
+def wordlist_from_text(text: str) -> List[str]:
+    """Parse a wordlist file body into an ordered list of words."""
+    words = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(words) != 2048:
+        raise ValueError("wordlist must contain exactly 2048 words, got %d" % len(words))
+    return words
+
+
+def strip_accents(text: str) -> str:
+    """Expose accent folding used during normalization."""
+    return _strip_accents(text)
